@@ -1,3 +1,4 @@
+
 name: Build ANATOMICA 3D APK
 
 on:
@@ -17,13 +18,21 @@ jobs:
         uses: actions/setup-java@v4
         with:
           java-version: '17'
-          distribution: 'temurin'
+          distribution: temurin
+
+      - name: Extract Android project
+        run: unzip -q ANATOMICA3D-source-with-claude-guide.zip -d .
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
 
       - name: Build Debug APK
-        run: bash ./gradlew assembleDebug
+        run: gradle -p ANATOMICA3D assembleDebug
 
-      - name: Upload APK artifact
+      - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: ANATOMICA3D-debug-apk
-          path: app/build/outputs/apk/debug/app-debug.apk
+          path: ANATOMICA3D/app/build/outputs/apk/debug/app-debug.apk
